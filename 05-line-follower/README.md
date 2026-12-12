@@ -50,6 +50,22 @@ The motor shield uses D3–D8, D11 and D12, so the sensors take the remaining pi
 
 Odometry: one encoder pulse ≈ π × 6.5 cm / 20 ≈ 1.02 cm. Every 50 ms the pose is updated from the left and right distances; speed is computed over 250 ms windows and smoothed before differentiating for acceleration, because differentiating amplifies noise.
 
+## Code walkthrough
+
+`LineCar.ino` is one non-blocking loop (no `delay()`), so sensors, encoders, buzzer and Bluetooth are all served every few milliseconds.
+
+| Part | Functions | What it does |
+| --- | --- | --- |
+| Motion | `drive()`, `pivot()`, `setSide()` | `drive(left, right)` is the only function that moves the car; it also records each side's direction, which the single-channel encoders cannot sense |
+| Sensing | `readLine()`, `pingCm()`, `updateFront()`, `lookTo()` | IR bits, front distance every 60 ms, and the servo that turns the ultrasonic sensor |
+| Encoders | `isrEncL()`, `encodersBegin()`, `readEncoders()` | Left encoder on interrupt INT0 (D2), right encoder on a pin-change interrupt (D10); pulses closer than 2 ms are ignored as noise |
+| Odometry | `odomTick()`, `tripStart()`, `tripStop()`, `printTrip()` | Pose update every 50 ms, speed every 250 ms, trip summary on stop |
+| Line mode | `followStep()`, `obstacleStep()`, `enter()` | The state machine: follow, corner, search, obstacle, look, bypass, rejoin, align |
+| Manual and commands | `manualStep()`, `handleChar()`, `driveKey()` | Bluetooth and Serial commands, dead-man stop, forward guard |
+| Alarm | `setBuzz()`, `buzzerTick()` | Fast beeps for an obstacle, siren for end of track |
+
+`loop()` runs, in order: read commands → read IR → ping → odometry → one step of the active mode → buzzer.
+
 ## Bluetooth commands
 
 | Key | Action |

@@ -16,6 +16,30 @@ Six hardware projects built for **CSAI 205: Fundamentals of Circuits and Electro
 | 5 | [Line follower](05-line-follower) | Follows a black line, takes 90° corners, drives around obstacles, measures its trip | 3 IR sensors, wheel encoders, servo-mounted HC-SR04 | [`LineCar.ino`](05-line-follower/firmware/LineCar/LineCar.ino) |
 | 6 | [Audio amplifier + VU meter + piano](06-audio-amplifier) | 2N2222 common-emitter amplifier with a push-pull output stage, an 11-LED VU meter and an 8-key piano | 2N2222, S8550, 1N4148, Arduino Uno | [`Project6_VU_Piano.ino`](06-audio-amplifier/firmware/Project6_VU_Piano/Project6_VU_Piano.ino) |
 
+## Engineering highlights
+
+What goes beyond the course brief, project by project:
+
+| Project | Course requirement | What we built on top |
+| --- | --- | --- |
+| 1A Diode gates | Build four gates and show the truth tables | Proved why diode NOR / NAND are not real gates, removed a resistor (R13) that made the NAND LED glow when it should be off, and checked every simulated voltage against a diode model by hand |
+| 3 Robotic arm | One potentiometer per servo | Record & Play: saves up to 20 poses and replays them with smooth interpolated motion, plus noise filtering that stops servo jitter |
+| 4 Obstacle car | Avoid obstacles | A full control system: a laptop app with live telemetry, radar and live tuning, a checksummed serial protocol over Bluetooth, safety layers (dead-man stop, collision guard, emergency STOP), and a simulator that caught a crash-causing bug before the car touched the floor |
+| 5 Line follower | Follow a line with 3 IR sensors | Autonomous obstacle bypass that drives around and rejoins the line, encoder odometry (distance, displacement, speed, acceleration), 90° corner handling, alarm and phone control, all in one non-blocking firmware |
+| 6 Audio amplifier | Build a common-emitter amplifier | Measured the reference circuit's limits (≈ 1.6 % efficiency), then designed a class-AB push-pull stage: 5× the output power at 100 mV with distortion down from 49 % to 2.7 % (simulated), plus an Arduino VU meter and an 8-key piano on one analog pin |
+
+### Autonomous behaviour
+
+The robots make their own decisions from sensor data with explicit **state machines**, not fixed timed moves:
+
+- **Obstacle car (AUTO mode):** cruise → brake → look right → look left → choose the clear side or turn around. Every state has a time limit, so the car can never get stuck spinning.
+- **Line follower:** follow → corner → search → obstacle → look → bypass → rejoin → align. Bypass legs and turns are measured with the wheel encoders instead of timers, so they stay accurate as the battery drains.
+- **Robotic arm:** learns a motion by demonstration (you pose it, it records) and replays it.
+
+### Simulation before hardware
+
+Each design was simulated before it was built: Proteus and Tinkercad for the circuits, a SPICE-style transistor simulation for the amplifier (bias points, gain, distortion, transistor substitutes), and a Python model of the obstacle car that runs the same control logic and protocol as the firmware. The car simulator found that the first version reversed blindly into walls; the fix was in place before the first real run.
+
 ## How the work was done
 
 Every project followed the same loop: **calculate → simulate → build → measure → explain the gap.**

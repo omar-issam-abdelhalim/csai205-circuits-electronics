@@ -78,13 +78,27 @@ Text lines at 9600 baud, with an optional `*HH` XOR checksum so a corrupted byte
 
 The PC always speaks first and the car only answers. SoftwareSerial cannot receive while it transmits, so this keeps the two sides from talking over each other.
 
+## Code walkthrough
+
+`ObstacleCar.ino` is split into five sections, top to bottom:
+
+| Section | Functions | What it does |
+| --- | --- | --- |
+| Config | `USE_RIGHT_SENSOR`, `MOTOR_SIDE`, `MOTOR_INVERT`, `Params P` | Every setting in one place: one or two sensors, wheel sides, reversed motors, and the AUTO parameters (cruise 130, stop 25 cm, slow 60 cm, guard 18 cm, turn 150) |
+| Sensors | `pingCm()`, `median3()`, `updateSonar()` | One ping at a time with `pulseInLong()` (accurate while serial interrupts run); a median of the last 3 readings removes single-reading spikes |
+| Motors | `shapePwm()`, `slew()`, `writeMotors()`, `hardStop()` | Deadband compensation, soft acceleration with fast braking, and a single place that writes all four motors |
+| Auto mode | `autoStep()` (two sensors), `autoStepSingle()` (one sensor) | The state machines shown above; `controlTick()` picks one at compile time |
+| Protocol | `pollReader()`, `handleLine()`, `sendTelemetry()` | Non-blocking line reading from USB and Bluetooth, checksum check, command parsing, one telemetry reply |
+
+`loop()` never blocks: it reads incoming characters, pings a sensor every 30–40 ms and runs `controlTick()` every 20 ms.
+
 ## Desktop app
 
 A Python app (Tkinter + pyserial) connects over the USB cable or the HC-05's Bluetooth COM port. It has drive buttons and W/A/S/D control, live tuning of the AUTO parameters without re-uploading, a telemetry panel, a top-view sensor radar, a dead-reckoning map and a log. A built-in simulator speaks the same protocol, so the logic was tested on a virtual car before touching hardware. The app's source is not included in this repository yet; the [report](docs/report.md) describes it in detail.
 
 ## Results
 
-<p align="center"><img src="media/car-demo.jpg" width="40%" alt="The finished car"></p>
+<p align="center"><img src="media/team-with-car.jpg" width="55%" alt="The team with the finished car"></p>
 
 The full report is in [`docs/report.md`](docs/report.md). Highlights:
 
