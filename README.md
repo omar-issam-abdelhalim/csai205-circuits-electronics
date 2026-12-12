@@ -24,7 +24,7 @@ What goes beyond the course brief, project by project:
 | --- | --- | --- |
 | 1A Diode gates | Build four gates and show the truth tables | Proved why diode NOR / NAND are not real gates, removed a resistor (R13) that made the NAND LED glow when it should be off, and checked every simulated voltage against a diode model by hand |
 | 3 Robotic arm | One potentiometer per servo | Record & Play: saves up to 20 poses and replays them with smooth interpolated motion, plus noise filtering that stops servo jitter |
-| 4 Obstacle car | Avoid obstacles | A full control system: a laptop app with live telemetry, radar and live tuning, a checksummed serial protocol over Bluetooth, safety layers (dead-man stop, collision guard, emergency STOP), and a simulator that caught a crash-causing bug before the car touched the floor |
+| 4 Obstacle car | Avoid obstacles | A full control system: wireless Bluetooth control, a desktop app with live telemetry, radar, mapping and live tuning, autonomous navigation that escapes corners and dead ends, safety layers (dead-man stop, collision guard, emergency STOP), and a simulator that caught a crash-causing bug before the car touched the floor |
 | 5 Line follower | Follow a line with 3 IR sensors | Autonomous obstacle bypass that drives around and rejoins the line, encoder odometry (distance, displacement, speed, acceleration), 90° corner handling, alarm and phone control, all in one non-blocking firmware |
 | 6 Audio amplifier | Build a common-emitter amplifier | Measured the reference circuit's limits (≈ 1.6 % efficiency), then designed a class-AB push-pull stage: 5× the output power at 100 mV with distortion down from 49 % to 2.7 % (simulated), plus an Arduino VU meter and an 8-key piano on one analog pin |
 
@@ -32,7 +32,7 @@ What goes beyond the course brief, project by project:
 
 The robots make their own decisions from sensor data with explicit **state machines**, not fixed timed moves:
 
-- **Obstacle car (AUTO mode):** cruise → brake → look right → look left → choose the clear side or turn around. Every state has a time limit, so the car can never get stuck spinning.
+- **Obstacle car (AUTO mode):** a reactive agent, the rule-based branch of AI used in mobile robots. It cruises, brakes, looks right, looks left, then chooses the clear side or turns around; repeated avoids in a short time tell it it is boxed in, so it escapes the corner. Every state has a time limit, so it never gets stuck spinning. The desktop app maps what it sees as it drives.
 - **Line follower:** follow → corner → search → obstacle → look → bypass → rejoin → align. Bypass legs and turns are measured with the wheel encoders instead of timers, so they stay accurate as the battery drains.
 - **Robotic arm:** learns a motion by demonstration (you pose it, it records) and replays it.
 

@@ -1,6 +1,14 @@
 # Project 4 — Obstacle-Avoidance Car
 
-A 4WD Arduino car that either drives itself and avoids obstacles (AUTO) or is driven from a laptop over USB or Bluetooth (MANUAL). The laptop side is a Python desktop app with live telemetry, a sensor radar, live tuning and a built-in simulator.
+A 4WD Arduino car that drives itself, avoids obstacles and gets itself out of corners and dead ends (AUTO), or is driven wirelessly over Bluetooth (MANUAL). It comes with complete control software: a desktop app with live telemetry, a sensor radar, a map of what the car has seen, live tuning and a built-in simulator.
+
+| Capability | How |
+| --- | --- |
+| Wireless control | HC-05 Bluetooth from the laptop app; the same chassis is also driven from a phone RC app in [Project 5](../05-line-follower) |
+| Control software | Python desktop app: drive, switch modes, tune, watch telemetry, all live |
+| Mapping | The app estimates the car's path from the wheel commands (dead reckoning) and plots every obstacle the sensor reports on a grid map |
+| Autonomous navigation | A reactive agent, the rule-based branch of AI used in mobile robots: it senses, decides and acts on its own, and escapes corners and dead ends |
+| Safety | Dead-man stop, collision guard, emergency STOP, checksummed commands |
 
 **Team:** Omar Issam, Adham, Mahmoud Shaban
 
@@ -60,7 +68,11 @@ stateDiagram-v2
 
 While cruising (speed 130, slower below 60 cm) the car weaves gently left and right, so the narrow ultrasonic beam sweeps a wider path and catches corners and chair legs. In the simulator this cut collisions by about 60 % against the first single-sensor version; with two sensors (`USE_RIGHT_SENSOR 1`) the simulated car had no collisions.
 
-**AUTO mode, two sensors.** Steers toward the more open side, turns in place below the stop distance, backs up only when too close to spin (there is no rear sensor), and does a longer escape turn after three avoids in 4 s (a corner).
+**AUTO mode, two sensors.** Steers toward the more open side, turns in place below the stop distance, and backs up only when too close to spin (there is no rear sensor).
+
+**Getting out of corners and dead ends.** The car remembers its recent avoid manoeuvres: three avoids within 4 s mean it is boxed in, so it switches to a longer escape turn. In single-sensor mode, when both the right and the left are blocked, it turns around and checks again. Every manoeuvre has a time limit, so the car never gets stuck spinning in place.
+
+This is classic rule-based autonomy (a reactive agent with a state machine), not machine learning: the decisions are explicit rules that can be read, tested in the simulator and tuned live from the app.
 
 ## Serial protocol
 
@@ -94,7 +106,19 @@ The PC always speaks first and the car only answers. SoftwareSerial cannot recei
 
 ## Desktop app
 
-A Python app (Tkinter + pyserial) connects over the USB cable or the HC-05's Bluetooth COM port. It has drive buttons and W/A/S/D control, live tuning of the AUTO parameters without re-uploading, a telemetry panel, a top-view sensor radar, a dead-reckoning map and a log. A built-in simulator speaks the same protocol, so the logic was tested on a virtual car before touching hardware. The app's source is not included in this repository yet; the [report](docs/report.md) describes it in detail.
+A Python app (Tkinter + pyserial) that controls the car wirelessly over the HC-05's Bluetooth COM port, or over the USB cable on the bench.
+
+| Panel | What it does |
+| --- | --- |
+| Connection | Pick the port; connecting runs in the background so the window never freezes |
+| Drive | Manual / Auto / STOP buttons, speed slider, W/A/S/D or arrow keys; any drive key in AUTO hands control back to the driver |
+| Tuning | Changes cruise speed, stop distance, slow-down distance, guard distance and turn speed on the running car, with no re-upload |
+| Telemetry | Mode, state, distances, wheel outputs, message rate and error counts |
+| Sensor radar | Top view of the sensor cones, coloured by distance |
+| Map | The car's estimated path and every obstacle hit, built from dead reckoning (it drifts over time without encoders or a gyro) |
+| Simulator | A virtual room and a Python copy of the firmware that speaks the same protocol, so every change is tested before it reaches the car |
+
+The app's source code is not in this repository yet; the [report](docs/report.md) describes it in detail.
 
 ## Results
 
