@@ -2,11 +2,7 @@
 
 Six hardware projects built for **CSAI 205: Fundamentals of Circuits and Electronics** at Zewail City of Science, Technology and Innovation (Fall 2026). They go from diode logic and power supplies up to Arduino robots and a transistor audio amplifier, each with its circuit, firmware, design notes and photos of the real build.
 
-<p align="center">
-  <img src="03-robotic-arm/media/arm-with-sensors.jpg" width="32%" alt="Robotic arm">
-  <img src="05-line-follower/media/robot-angle.jpg" width="32%" alt="Line follower robot">
-  <img src="06-audio-amplifier/media/piano-vu-arduino.jpg" width="32%" alt="Arduino piano and VU meter">
-</p>
+<p align="center"><img src="docs/banner.jpg" alt="Robotic arm, line follower, obstacle-avoidance car and the Arduino piano"></p>
 
 ## Projects
 
