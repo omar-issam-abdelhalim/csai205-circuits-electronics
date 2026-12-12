@@ -84,6 +84,8 @@ A Python app (Tkinter + pyserial) connects over the USB cable or the HC-05's Blu
 
 ## Results
 
+<p align="center"><img src="media/car-demo.jpg" width="40%" alt="The finished car"></p>
+
 The full report is in [`docs/report.md`](docs/report.md). Highlights:
 
 - 12 automated tests pass (checksum, telemetry parsing, PWM shaping, dead-man stop, collision guard, STOP, mapping).
