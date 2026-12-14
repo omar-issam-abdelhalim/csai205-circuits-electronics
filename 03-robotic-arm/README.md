@@ -7,7 +7,7 @@ A 4-DOF acrylic robot arm driven by SG90 servos. Each potentiometer sets the ang
 <p align="center"><img src="media/arm-hero.jpg" width="80%" alt="Robotic arm with its potentiometer control board and sensors"></p>
 <p align="center">
   <img src="media/arm-top-view.jpg" width="38%" alt="Top view of the arm and wiring">
-  <img src="media/arm-on-floor.jpg" width="50%" alt="Arm, control board and sensors">
+  <img src="media/arm-setup.jpg" width="50%" alt="Arm, potentiometer control board and sensors">
 </p>
 
 ## Hardware

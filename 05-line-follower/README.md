@@ -5,8 +5,7 @@ A 4WD robot that follows a black line with three IR sensors and takes 90° corne
 **Team:** Omar Issam, Adham, Mahmoud Shaban
 
 <p align="center">
-  <img src="media/robot-angle.jpg" width="49%" alt="Line follower robot, side view">
-  <img src="media/robot-ir-sensors.jpg" width="49%" alt="IR sensors and ultrasonic sensor at the front">
+  <img src="media/line-follower.jpg" width="75%" alt="Line follower robot with IR sensors, ultrasonic sensor and wheel encoders">
 </p>
 
 ## Features

@@ -13,9 +13,7 @@ A 4WD Arduino car that drives itself, avoids obstacles and gets itself out of co
 **Team:** Omar Issam, Adham, Mahmoud Shaban
 
 <p align="center">
-  <img src="media/car-front.jpg" width="32%" alt="Car front view with the ultrasonic sensor">
-  <img src="media/car-top.jpg" width="32%" alt="Car top view">
-  <img src="media/car-shield-wiring.jpg" width="32%" alt="Motor shield wiring">
+  <img src="media/car-front.jpg" width="55%" alt="Obstacle-avoidance car: ultrasonic sensor, motor shield and HC-05 Bluetooth module">
 </p>
 
 ## Hardware

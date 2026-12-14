@@ -6,7 +6,7 @@ A 2N2222 common-emitter audio amplifier driving an 8 Ω speaker from a phone. We
 
 <p align="center">
   <img src="media/amplifier-breadboard.jpg" width="49%" alt="Amplifier on the breadboard with the speaker">
-  <img src="media/piano-vu-arduino.jpg" width="49%" alt="Arduino piano keypad and speaker">
+  <img src="media/piano-arduino.jpg" width="49%" alt="Arduino piano keypad and speaker">
 </p>
 
 ## Signal path
